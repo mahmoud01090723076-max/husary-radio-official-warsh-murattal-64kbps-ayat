@@ -196,7 +196,29 @@ def main():
         if a == 1 and s not in (1, 9):
             # the basmala fills the gap between the previous ayah and this one
             if segs:
-                bstart = segs[-1]['start']
+                # the basmala starts at the pause after the previous ayah's last
+                # word.  Using the previous segment's start here would give that
+                # ayah a zero-length file and delete it.
+                # anchor on the basmala's own first word in the transcript, which
+                # is far more reliable than the previous ayah's last aligned word
+                # (the alignment can stretch that word into the basmala).
+                tb = None
+                lo = segs[-1]['start'] + 0.5
+                for tt_, w_ in zip(times, [w for _, w in tw]):
+                    if lo < tt_ < starts[idx] and sk(w_) == sk('بسم'):
+                        tb = tt_
+                        break
+                if tb is not None:
+                    cand = [c for c in runs if c < tb]
+                    bstart = cand[-1] if cand else tb - 0.3
+                else:
+                    pw = [times[ti] for gi, ti in pairs if owner[gi] == idx - 1
+                          and times[ti] < starts[idx] - 0.8]
+                    lastw = max(pw) if pw else segs[-1]['start'] + 1.0
+                    cand = [c for c in runs if lastw + 0.25 < c < starts[idx]]
+                    bstart = cand[0] if cand else (lastw + starts[idx]) / 2.0
+                bstart = max(bstart, segs[-1]['start'] + 0.5)
+                bstart = min(bstart, starts[idx] - 0.3)
             else:
                 bw = [times[ti] for gi, ti in pairs if owner[gi] == idx]
                 bstart = max(0.0, starts[idx] - 11.0)
