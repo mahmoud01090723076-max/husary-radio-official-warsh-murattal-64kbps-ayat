@@ -17,3 +17,17 @@
 
 ## اتصلح واترفع
 - 077050/078000 (الحد كان جوّه «يؤمنون») · 086000 (بسملة قديمة 8.15 ث) · 080042 (نسخة قديمة على المستودع) · 088014/088015/088016/088017 (حدود الغاشية) · 099000–099006 و104000–104004 (الزلزلة والتكاثر، حدود صفرية) · 112000 (قطع «الرحيم») · 100003/100004 (الحد جوّه «فأثرن»).
+
+## Boundary suspects found by the "cut inside a word AND loud" sweep (Dec 8, after 08:50)
+Method: every cut point in 77-114 (1564 points) tested against the master transcript word
+spans with the correct s/e/w keys, then the master RMS envelope (16k mono, 10 ms frames)
+read at the cut. A true defect shows a near-silent dip a few hundred ms before a cut that
+lands on loud audio. Measured values below; not yet fixed, needs a listen before recutting.
+
+- 091005/091006  cut 722.48  RMS@cut 2451  nearest dip 722.01 (RMS 9)   -> 0.47 s late
+- 093000/093001  cut 978.35  RMS@cut  855  nearest dip 977.89 (RMS 10)  -> 0.46 s late (basmalah file)
+- 093003/093004  cut 993.54  RMS@cut 3072  nearest dip 993.36 (RMS 622) -> dip not silent, probably wasl, leave
+- 095002/095003  cut 1140.08 RMS@cut 2985  nearest dip 1139.65 (RMS 11) -> 0.43 s late
+- 096009/096010  cut 1275.28 RMS@cut 1757  nearest dip 1274.78 (RMS 9)  -> 0.50 s late
+- 077045/077046  cut 1788.83 RMS@cut  347  no silent dip nearby        -> probably fine
+- 089022/089023  cut 420.22  RMS@cut  465  dip minimum itself          -> FIXED and pushed (89 = b3d8a09 / 206e7e8)
